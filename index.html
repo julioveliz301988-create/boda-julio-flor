@@ -222,6 +222,49 @@ footer{text-align:center;padding:26px;font-family:var(--sans);font-size:10px;let
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ---------- REGALOS ---------- */
+.gift{background:linear-gradient(180deg,#f7f2e8 0,#efe9da 100%)}
+.gift .lead{max-width:420px;margin:0 auto}
+.giftcard{position:relative;max-width:420px;margin:34px auto 0;background:var(--paper);border-radius:24px;padding:34px 22px 26px;
+  box-shadow:0 18px 44px rgba(79,91,61,.14);border:1px solid #e6dcc6}
+.giftcard:before{content:"";position:absolute;inset:8px;border:1px solid rgba(176,141,87,.45);border-radius:18px;pointer-events:none}
+.gc-icon{width:54px;height:54px;margin:-62px auto 12px;border-radius:50%;background:var(--olive);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,91,61,.3)}
+.gc-icon svg{width:26px;height:26px}
+.giftcard h3{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.gc-row{display:block;text-align:left;padding:13px 4px;border-bottom:1px dashed #e2d8c2;
+  opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.giftcard.in .gc-row{opacity:1;transform:none}
+.gc-row:last-child{border-bottom:0}
+.gc-row .k{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.gc-row .v{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink);line-height:1.2;word-break:break-word;font-variant-numeric:lining-nums}
+.gc-row .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.gc-row .v.num{font-family:var(--sans);font-weight:500;font-size:clamp(15px,4.4vw,18px);letter-spacing:.03em;white-space:nowrap;margin-top:2px}
+.cp{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1px solid var(--olive);background:transparent;color:var(--olive);
+  font-family:var(--sans);font-size:11px;letter-spacing:.08em;cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent}
+.cp svg{width:14px;height:14px}
+.cp:hover{background:var(--olive);color:#fff}
+.cp.ok{background:var(--olive);color:#fff;border-color:var(--olive)}
+.gc-sep{display:flex;align-items:center;gap:12px;margin:22px 0 16px;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.gc-sep:before,.gc-sep:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d6caae)}
+.gc-sep:after{transform:scaleX(-1)}
+.gc-qr{width:min(220px,70%);margin:0 auto;padding:10px;background:#fff;border-radius:16px;border:1px solid #e6dcc6;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.gc-qr img{display:block;width:100%;height:auto;border-radius:8px}
+.gc-qr-cap{font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:var(--soft);margin:10px 0 2px}
+.gift .actions{margin-top:26px}
+.gc-thanks{margin-top:46px}
+.gc-thanks .s{font-family:var(--script);font-size:clamp(34px,10vw,44px);color:var(--olive);line-height:1.15}
+.gc-thanks .kicker{margin-top:12px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;z-index:80;background:var(--olive);color:#fff;font-family:var(--sans);font-size:13px;
+  letter-spacing:.04em;padding:11px 18px;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#gimg{position:fixed;inset:0;z-index:75;background:rgba(25,30,18,.75);display:none;align-items:center;justify-content:center;padding:18px;flex-direction:column;gap:14px}
+#gimg.on{display:flex}
+#gimg img{max-width:100%;max-height:72vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#gimg p{color:#f3f0e4;font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-align:center}
+#gimg .row{display:flex;gap:10px}
+#gimg .btn{margin:0;background:#fff;border-color:#fff}
+#gimg .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+
 </style>
 </head>
 <body class="locked">
@@ -400,6 +443,36 @@ footer{text-align:center;padding:26px;font-family:var(--sans);font-size:10px;let
     </div>
   </section>
 
+  <section class="gift" id="regalos">
+    <svg class="ol" style="left:-36px;top:22px;width:190px;height:86px" viewBox="-20 -90 360 150"><use href="#olA" transform="rotate(14 150 0)"/></svg>
+    <svg class="ol" style="right:-36px;top:34px;width:170px;height:76px;transform:scaleX(-1)" viewBox="-20 -90 360 150"><use href="#olB"/></svg>
+    <div class="rv">
+      <div class="kicker" style="margin-top:40px">Con cariño</div>
+      <div class="title">Nuestro regalo de bodas</div>
+      <p class="lead">Con la bendición de Dios comenzamos una nueva historia juntos. Su presencia será nuestro mayor regalo, y si desean tener un detalle con nosotros, lo recibiremos con mucho cariño y gratitud.</p>
+    </div>
+    <div class="giftcard rv" id="giftcard">
+      <div class="gc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f3e6c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20v-3H2zM12 6v15"/><path d="M12 6c-1.5-3-5-3.5-5-1.2C7 6.3 10 6 12 6zm0 0c1.5-3 5-3.5 5-1.2C17 6.3 14 6 12 6z"/></svg></div>
+      <h3>Datos bancarios</h3>
+      <div id="gcRows"></div>
+      <div class="gc-sep"><span>o con Yape</span></div>
+      <div class="gc-qr"><img id="gcQR" src="yape-qr.png" alt="Código QR de Yape de Julio César Véliz López" loading="lazy"></div>
+      <div class="gc-qr-cap">Escanéalo desde tu app de Yape</div>
+      <div id="gcYape"></div>
+    </div>
+    <div class="actions rv">
+      <button class="btn" id="gcDownload" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+        Descargar tarjeta
+      </button>
+    </div>
+    <div class="gc-thanks rv">
+      <div class="divider">✦</div>
+      <div class="s">Gracias por ser parte de nuestra historia de amor.</div>
+      <div class="kicker">30 de enero de 2027</div>
+    </div>
+  </section>
+
   <section class="gallery">
     <div class="rv">
       <div class="kicker">Nuestros momentos</div>
@@ -444,6 +517,13 @@ footer{text-align:center;padding:26px;font-family:var(--sans);font-size:10px;let
       Agregar a Google Calendar
     </a>
   </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="gimg" role="dialog" aria-modal="true">
+  <img id="gimgPic" alt="Tarjeta de regalo de bodas de Julio y Flor">
+  <p>Si no se descargó, mantén presionada la imagen y elige "Guardar imagen".</p>
+  <div class="row"><a class="btn" id="gimgDl" download="Regalo-Boda-Julio-y-Flor.png">Descargar</a><button class="btn ghost" id="gimgX" type="button">Cerrar</button></div>
 </div>
 
 <div id="lb"><button aria-label="Cerrar">×</button><img alt=""></div>
@@ -534,6 +614,81 @@ footer{text-align:center;padding:26px;font-family:var(--sans);font-size:10px;let
     },350);
   });
   refresh();
+
+  // ---------- REGALOS (edita aquí los datos) ----------
+  const REGALO = {
+    titular: 'Julio César Véliz López',
+    banco:   'BCP · Banco de Crédito del Perú',
+    cuenta:  '193-92837331-0-79',          // cuenta en soles (se copia sin guiones)
+    cci:     '002-193-192837331079-17',    // código interbancario
+    yape:    '927 194 251',
+    qr:      'yape-qr.png'
+  };
+  const icoCopy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function row(k,v,copy,i){return '<div class="gc-row" style="transition-delay:'+(.12+i*.1)+'s"><div class="top"><div class="k">'+k+'</div>'+(copy?'<button class="cp" type="button" data-copy="'+escH(String(v).replace(/\D/g,''))+'" data-label="'+k+'">'+icoCopy+'<span>Copiar</span></button>':'')+'</div><div class="v'+(copy?' num':'')+'">'+escH(v)+'</div></div>';}
+  $('gcRows').innerHTML=row('Titular',REGALO.titular,false,0)+row('Banco',REGALO.banco,false,1)+row('Cuenta en soles',REGALO.cuenta,true,2)+row('CCI',REGALO.cci,true,3);
+  $('gcYape').innerHTML=row('Yape',REGALO.yape,true,4);
+  $('gcQR').src=REGALO.qr;
+  let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1800);}
+  async function copyText(txt){
+    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);return true;}}catch(e){}
+    try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-100px;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
+  }
+  document.getElementById('regalos').addEventListener('click',async e=>{
+    const b=e.target.closest('.cp');if(!b)return;
+    const ok=await copyText(b.dataset.copy);
+    if(ok){b.classList.add('ok');b.querySelector('span').textContent='Copiado';toast(b.dataset.label+' copiado ✓');setTimeout(()=>{b.classList.remove('ok');b.querySelector('span').textContent='Copiar';},1800);}
+    else toast('Mantén presionado el número para copiarlo');
+  });
+  // stagger rows when the card appears
+  (function(){const gc=$('giftcard');if(!('IntersectionObserver' in window)){gc.classList.add('in');return;}
+    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){gc.classList.add('in');o.disconnect();}},{threshold:.2});o.observe(gc);})();
+
+  // descargar tarjeta como imagen
+  function wrap(ctx,text,maxW){const w=text.split(' '),lines=[];let l='';w.forEach(x=>{const tt=l?l+' '+x:x;if(ctx.measureText(tt).width>maxW&&l){lines.push(l);l=x;}else l=tt;});if(l)lines.push(l);return lines;}
+  function spaced(ctx,txt,x,y,sp){const w=[...txt].reduce((a,c)=>a+ctx.measureText(c).width+sp,-sp);let cx=x-w/2;[...txt].forEach(c=>{ctx.fillText(c,cx,y);cx+=ctx.measureText(c).width+sp;});}
+  function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src;});}
+  async function buildCard(){
+    try{await Promise.all(['400 40px "Great Vibes"','italic 400 30px "Cormorant Garamond"','600 30px "Cormorant Garamond"','500 20px "Montserrat"'].map(f=>document.fonts.load(f)));}catch(e){}
+    const W=1080,H=1900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.fillStyle='#f7f2e8';x.fillRect(0,0,W,H);
+    x.strokeStyle='#b08d57';x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);x.strokeStyle='#d6caae';x.lineWidth=1.5;x.strokeRect(52,52,W-104,H-104);
+    x.textAlign='left';x.textBaseline='alphabetic';
+    x.fillStyle='#b08d57';x.font='500 24px "Montserrat",sans-serif';spaced(x,'NUESTRO REGALO DE BODAS',W/2,150,7);
+    x.textAlign='center';x.fillStyle='#4f5b3d';x.font='400 120px "Great Vibes",cursive';x.fillText('Julio & Flor',W/2,280);
+    x.fillStyle='#6e6a5c';x.font='italic 400 34px "Cormorant Garamond",serif';
+    wrap(x,'Con la bendición de Dios comenzamos una nueva historia juntos. Su presencia será nuestro mayor regalo, y si desean tener un detalle con nosotros, lo recibiremos con mucho cariño y gratitud.',820).forEach((l,i)=>x.fillText(l,W/2,360+i*46));
+    // panel
+    const py=560,ph=520;x.fillStyle='#fbf8f1';x.strokeStyle='#e2d8c2';x.lineWidth=2;
+    x.beginPath();x.roundRect?x.roundRect(110,py,W-220,ph,28):x.rect(110,py,W-220,ph);x.fill();x.stroke();
+    x.textAlign='left';
+    x.fillStyle='#b08d57';x.font='500 20px "Montserrat",sans-serif';spaced(x,'DATOS BANCARIOS',W/2,py+62,6);x.textAlign='left';
+    const items=[['TITULAR',REGALO.titular],['BANCO',REGALO.banco],['CUENTA EN SOLES',REGALO.cuenta],['CCI',REGALO.cci]];
+    items.forEach((it,i)=>{const y=py+130+i*96;x.fillStyle='#8a8574';x.font='500 18px "Montserrat",sans-serif';x.fillText(it[0],170,y);
+      x.fillStyle='#1e1e1a';x.font=(i<2?'600 38px "Cormorant Garamond",serif':'500 34px "Montserrat",sans-serif');x.fillText(it[1],170,y+44);
+      if(i<3){x.strokeStyle='#e2d8c2';x.setLineDash([6,6]);x.beginPath();x.moveTo(170,y+66);x.lineTo(W-170,y+66);x.stroke();x.setLineDash([]);}});
+    // yape
+    x.textAlign='center';x.fillStyle='#b08d57';x.font='500 20px "Montserrat",sans-serif';x.textAlign='left';spaced(x,'O CON YAPE',W/2,py+ph+70,6);x.textAlign='center';
+    try{const im=await loadImg(REGALO.qr);const s=300,qx=(W-s)/2,qy=py+ph+100;x.fillStyle='#fff';x.fillRect(qx-14,qy-14,s+28,s*im.height/im.width+28);x.drawImage(im,qx,qy,s,s*im.height/im.width);
+      x.fillStyle='#1e1e1a';x.font='500 34px "Montserrat",sans-serif';x.fillText('Yape: '+REGALO.yape,W/2,qy+s*im.height/im.width+72);}catch(e){}
+    x.fillStyle='#4f5b3d';x.font='400 54px "Great Vibes",cursive';x.fillText('Gracias por ser parte de nuestra historia de amor.',W/2,H-150);
+    x.fillStyle='#b08d57';x.font='500 22px "Montserrat",sans-serif';x.textAlign='left';spaced(x,'30 DE ENERO DE 2027',W/2,H-95,6);
+    return c;
+  }
+  $('gcDownload').addEventListener('click',async()=>{
+    const b=$('gcDownload');b.disabled=true;
+    try{
+      const c=await buildCard();
+      const url=c.toDataURL('image/png');
+      $('gimgPic').src=url;$('gimgDl').href=url;
+      try{const a=document.createElement('a');a.href=url;a.download='Regalo-Boda-Julio-y-Flor.png';document.body.appendChild(a);a.click();a.remove();}catch(e){}
+      $('gimg').classList.add('on');
+    }catch(e){toast('No se pudo crear la imagen');}
+    b.disabled=false;
+  });
+  $('gimgX').addEventListener('click',()=>$('gimg').classList.remove('on'));
+  $('gimg').addEventListener('click',e=>{if(e.target===$('gimg'))$('gimg').classList.remove('on');});
 
   // gallery dots + lightbox
   const strip=$('strip');[...strip.children].forEach((f,i)=>{const d=document.createElement('i');if(!i)d.className='on';$('dots').appendChild(d);});const dots=[...$('dots').children];
